@@ -74,8 +74,8 @@ substitutions:
   # To keep an entity off the page, give it the Home Assistant label "Hide on clock".
 
   # ---- Exterior / weather: any Home Assistant weather entity. weather.forecast_home is
-  # the one a new Home Assistant creates by itself (Met.no).
-  weather_entity: weather.openweathermap
+  # the one a new Home Assistant creates by itself (Met.no); change it to use another.
+  weather_entity: weather.forecast_home
 
   # ---- Climate page: nothing to set here either. It appears by itself when the
   # clock's Area has a thermostat (climate entity) in Home Assistant; with several,
@@ -1353,8 +1353,8 @@ script:
 
 # The display has no refresh timer of its own; these intervals decide when it redraws.
 interval:
-  # The room temperature drives a heater (through Home Assistant), so a sensor that
-  # failed at start-up must not stay failed: ESPHome never retries a failed sensor
+  # Home Assistant may use the room temperature to run heating or cooling, so a sensor
+  # that failed at start-up must not stay failed: ESPHome never retries a failed sensor
   # (a loose or reseated plug, a bad power-up). No reading 10 minutes after boot
   # restarts the clock, at most once every 10 minutes.
   - interval: 1min

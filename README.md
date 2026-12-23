@@ -122,12 +122,14 @@ a thermometer you trust for a few hours. Then put the difference in the two
 |---|---|---|
 | **Room controls** (the lights and switches in the clock's room) | Assign the clock to an Area in Home Assistant (device page, Area). Nothing else is needed: the clock asks Home Assistant for that Area's lights and switches, and moving it to another Area changes the page within a few seconds. Tap a button to switch it. Lights that can dim or change colour have a chevron on the right, which opens their own page (brightness, white temperature, colours). | The page explains what is missing. |
 | Hide something from the room page | Give that entity the Home Assistant **label** "Hide on clock" (create the label once under Settings > Areas, labels & zones > Labels). Hidden entities are also left out. | Every light and switch in the Area is shown (the first 7). |
-| **Weather** (the Exterior half and the Weather page) | Set `weather_entity` to any Home Assistant weather entity. A new Home Assistant has `weather.forecast_home`. | Shows "No Data". |
+| **Weather** (the Exterior half and the Weather page) | Works by itself with `weather.forecast_home`, the weather entity a new Home Assistant creates. To use another, set `weather_entity` to it. | Shows "No Data". |
 | **Climate page** (thermostat, portable or window AC) | Nothing: it appears by itself when the clock's Area has a thermostat (the first by name; hide others with the label). It warns if the unit later drops out. The page has a button for each of the unit's modes (Off, Heat, Cool and so on). `climate_step` is an optional default. | No Climate button. |
 | **Temperature sensor** | Wire it as above. | Interior shows `--`. |
 | **Speaker** | Plug it in. Volume is the third slider on the Device page, and the *Speaker Volume* entity in Home Assistant. It starts at 20 %, and 0 % is silent. Letting go of the slider plays a short sample. Home Assistant can play tunes with the clock's *play_tune* action (RTTTL text). ESPHome downloads the speaker driver from GitHub when it builds, so the build needs internet access. | Silent; the amplifier stays off. |
 
 ![Weather pages](docs/images/screen-weather-mockup.png)
+
+![Climate page when the thermostat drops out of Home Assistant, and when it comes back](docs/images/screen-animation.gif)
 
 ## Alarms
 
@@ -254,6 +256,12 @@ config.
 - **The room page says "No Area Assigned":** assign the clock to an Area.
 - **The log** (ESPHome dashboard, Logs) starts with the config version and a dad
   joke. The version tells you which config the clock is really running.
+
+## Status
+
+v1 is shared as it is: it is the build in daily use, not a product. It needs ESPHome
+2026.11 or later. The screen images are mock-ups drawn from the firmware's layout, so
+details may differ slightly from a real clock.
 
 ## Licence
 
